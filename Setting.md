@@ -8,7 +8,7 @@ This tool has two ways of displaying the report of the executed tests:
 
 ### staticDeep
 ---
-The report with a static depth indicates that the column names indicated in `columnNames`, has to be the same amount in the folder structure in `./tests`.
+The report with a static deep indicates that the column names indicated in `columnNames`, has to be the same amount in the folder structure in `./tests`.
 
 Example :
 
@@ -32,7 +32,7 @@ Generated report :
 
 ### dynamicDeep
 ---
-In the report with a dynamic depth set only 3 columns by default, adjusting the folder structure defined in `./test`.
+In the report with a dynamic deep set only 3 columns by default, adjusting the folder structure defined in `./test`.
 
 Example :
 
