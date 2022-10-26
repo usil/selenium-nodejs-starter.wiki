@@ -25,7 +25,7 @@ Test definition :
 
 Generated report :
 
-| enterprise | department | feature | scenari1 | Status |
+| enterprise | department | feature | scenario | Status |
 | ------------- | ---------------- | --------- | ----------- | --------- |
 | usil | marketing | google-seo | shouldApperFirstFour | passed |
 
