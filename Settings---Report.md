@@ -180,9 +180,18 @@ describe(`Link ${url} appears on the first 4 positions in the google search`, ()
   });
 
   afterEach(() => {
+afterEach(async () => {
+
+    console.log(expect
+
+      .getState()
+
+      .currentTestName);
+
+  })
     if (!testStatus) {
       console.log(`Screenshot for the failed test: ${testRunning}`)
-      driverScreenshot(driver, __filename, runningTest)
+      driverScreenshot(driver, __filename, expect.getState().currentTestName)
     }
   })
 
