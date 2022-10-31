@@ -105,17 +105,17 @@ testOptions.json
 ---
 
 # Settings - Screenshot
-Al ejecutar nuestras pruebas, por diversas razones se requiere de evidencia ya se por que la prueba falle u otro, para ello se tiene el utilitario `driverScreenshot`, el cual nos permite tomar capturas de navegador de selenium mientras realiza la prueba.
+When executing our tests, for various reasons evidence is required, either because the test fails or otherwise, for this we have the `driverScreenshot` utility, which allows us to take screenshots of the selenium driver during the execution of the test.
 
 ## How to take a screenshot
-Para tomar una captura de pantalla del navegador tiene que importar el utilitario `driverScreenshot`, donde valla a usar lo:
+To take a screenshot of the browser; import the `driverScreenshot` utility.
 
 ```javascript
-// Importar el utilitario
+// Import the utility
 const { driverScreenshot } = require("../../../src/helpers/testHelpers");
 ```
 
-Luego de importar lo dentro de su test puede utilizar lo en sus casos de prueba:
+After importing it into the test, run the utility on the test cases:
 ```javascript
   it(`Link for the ${findString} appears in the first 4 positions`, async () => {
     const linkIndex = await seoHelpers.getSearchPosition(
@@ -132,7 +132,7 @@ Luego de importar lo dentro de su test puede utilizar lo en sus casos de prueba:
   });
 ```
 
-En caso solo quiera tomar capturas de pantalla cuando alguna prueba falle, podría usar lo de la siguiente manera:
+In case it is used to take screenshots when some test fails, it can be used as follows:
 ```javascript
 const seoHelpers = require("../../../../../src/helpers/seo.helpers");
 const getBrowserDriver = require("../../../../../src/browsers/browserDriver");
