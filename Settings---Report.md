@@ -7,7 +7,7 @@ This tool has two ways of displaying the report of the executed tests:
 > By default the `staticDeep` mode is used.
 
 ## staticDeep
----
+
 In this default mode, if the **columnNames** has n items, the folder structure should have the same deep in `./tests`.
 
 Example :
@@ -40,7 +40,6 @@ Will generate this report :
 
 
 ## dynamicDeep
----
 
 In this mode, no matter if you have several folders different for each test, the report will group the folder path in the second column and will show the name of *.test.js file in the penultimate column
 
@@ -80,7 +79,6 @@ Will generate this report :
 
 
 ## How to use reportMode
----
 
 **default mode**
 
@@ -96,8 +94,96 @@ testOptions.json
 
 testOptions.json
 
-```
+```json
 {
   "reportMode": "dynamicDeep",
-  "customColumns": ["enterprise", "department", "feature", "scenario"],
+  "customColumns": ["enterprise", "department", "feature", "scenario"]
+},
+
+```
+
+---
+
+# Settings - Screenshot
+Al ejecutar nuestras pruebas, por diversas razones se requiere de evidencia ya se por que la prueba falle u otro, para ello se tiene el utilitario `driverScreenshot`, el cual nos permite tomar capturas de navegador de selenium mientras realiza la prueba.
+
+## How to take a screenshot
+Para tomar una captura de pantalla del navegador tiene que importar el utilitario `driverScreenshot`, donde valla a usar lo:
+
+```javascript
+// Importar el utilitario
+const { driverScreenshot } = require("../../../src/helpers/testHelpers");
+```
+
+Luego de importar lo dentro de su test puede utilizar lo en sus casos de prueba:
+```javascript
+  it(`Link for the ${findString} appears in the first 4 positions`, async () => {
+    const linkIndex = await seoHelpers.getSearchPosition(
+      driver,
+      findString,
+      url
+    );
+
+    // Take screenshot
+    driverScreenshot(driver, __filename);
+
+    expect(linkIndex).toBeGreaterThan(-1);
+    expect(linkIndex).toBeLessThan(4);
+  });
+```
+
+En caso solo quiera tomar capturas de pantalla cuando alguna prueba falle, podría usar lo de la siguiente manera:
+```javascript
+const seoHelpers = require("../../../../../src/helpers/seo.helpers");
+const getBrowserDriver = require("../../../../../src/browsers/browserDriver");
+
+const url = process.env.url;
+const findString = process.env.searchText;
+
+describe(`Link ${url} appears on the first 4 positions in the google search`, () => {
+  /**
+   * driver - Driver for selenium
+   * testStatus - Test status
+   * testRunning - Test running
+   */
+  let driver,
+      testStatus = false,
+      testRunning = null;
+
+  beforeAll(async () => {
+    driver = await getBrowserDriver();
+  });
+
+  beforeEach(async () => {
+    await driver.get("http://www.google.com");
+    testStatus = false;
+  });
+
+  it(`Link for the ${findString} appears in the first 4 positions`, async () => {
+    testRunning = `Link for the ${findString} appears in the first 4 positions`;
+
+    const linkIndex = await seoHelpers.getSearchPosition(
+      driver,
+      findString,
+      url
+    );
+
+    expect(linkIndex).toBeGreaterThan(-1);
+    expect(linkIndex).toBeLessThan(4);
+
+    testStatus = true;
+  });
+
+  afterEach(() => {
+    if (!testStatus) {
+      console.log(`Screenshot for the failed test: ${testRunning}`)
+      driverScreenshot(driver, __filename, runningTest)
+    }
+  })
+
+  afterAll(async () => {
+    await driver.quit();
+  });
+});
+
 ```
