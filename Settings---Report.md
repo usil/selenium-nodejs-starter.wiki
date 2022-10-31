@@ -84,10 +84,11 @@ Will generate this report :
 
 testOptions.json
 
-```
+```json
 {
   "virtualUserMultiplier": 1,
-  "customColumns": ["enterprise", "department", "feature", "scenario"],
+  "customColumns": ["enterprise", "department", "feature", "scenario"]
+}
 ```
 
 **dynamicDeep mode**
@@ -98,8 +99,7 @@ testOptions.json
 {
   "reportMode": "dynamicDeep",
   "customColumns": ["enterprise", "department", "feature", "scenario"]
-},
-
+}
 ```
 
 ---
