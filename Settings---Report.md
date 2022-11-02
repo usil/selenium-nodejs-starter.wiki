@@ -144,11 +144,9 @@ describe(`Link ${url} appears on the first 4 positions in the google search`, ()
   /**
    * driver - Driver for selenium
    * testStatus - Test status
-   * testRunning - Test running
    */
   let driver,
-      testStatus = false,
-      testRunning = null;
+      testStatus = false;
 
   beforeAll(async () => {
     driver = await getBrowserDriver();
