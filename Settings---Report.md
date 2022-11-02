@@ -125,7 +125,7 @@ After importing it into the test, run the utility on the test cases:
     );
 
     // Take screenshot
-    driverScreenshot(driver, __filename);
+    driverScreenshot(driver, expect.getState().testPath, expect.getState().currentTestName)
 
     expect(linkIndex).toBeGreaterThan(-1);
     expect(linkIndex).toBeLessThan(4);
