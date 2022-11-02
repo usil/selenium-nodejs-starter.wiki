@@ -184,4 +184,4 @@ describe(`Link ${url} appears on the first 4 positions in the google search`, ()
 
 ```
 
-> For the `it`, you can define your test ID, in case it is defined this will be taken for the name of the screenshot: `44babf87 - shouldAppearFirstFour`, Otherwise, it will take the date on which the test is performed.
+> For the `it`, you can define your test ID, in case it is defined this will be taken for the name of the screenshot, definition example: `44babf87 - Link ${url} appears on the first 4 positions in the google search`, Otherwise, it will take the date on which the test is performed.
